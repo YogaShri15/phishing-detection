@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="bg-white p-4 rounded shadow">
+        <h3 class="mb-4">Phishing URL Detection</h3>
+
+        <form method="POST" action="/detect">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" name="url" placeholder="Enter URL" required>
+                <button class="btn btn-primary" type="submit">Check</button>
+            </div>
+        </form>
+
+        {% if result %}
+            {% if result.error %}
+                <div class="alert alert-danger">{{ result.error }}</div>
+            {% else %}
+                <div class="alert 
+                    {% if 'Phishing' in result.verdict %}alert-danger
+                    {% elif 'Legitimate' in result.verdict %}alert-success
+                    {% else %}alert-warning{% endif %}">
+                    <strong>Verdict:</strong> {{ result.verdict }}<br>
+                    <strong>Confidence:</strong> {{ result.confidence }}<br>
+                    <strong>Domain:</strong> {{ result.domain }}<br>
+                    <strong>SSL:</strong> {{ 'Yes' if result.has_ssl else 'No' }}<br>
+                    <strong>IP Address Used:</strong> {{ 'Yes' if result.is_ip else 'No' }}
+                </div>
+
+                {% if result.vt and result.vt.found %}
+                <div class="alert alert-info mt-3">
+                    <strong>VirusTotal Report:</strong><br>
+                    Malicious: {{ result.vt.malicious }}<br>
+                    Suspicious: {{ result.vt.suspicious }}<br>
+                    Total Scans: {{ result.vt.total_scans }}<br>
+                    Scan Date: {{ result.vt.scan_date }}
+                </div>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

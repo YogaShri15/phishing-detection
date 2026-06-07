@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-image: url('/static/img/bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .content-box {
+        background-color: rgba(0, 0, 0, 0.5); /* semi-transparent overlay */
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 800px;
+        margin: 50px auto;
+    }
+</style>
+
+<div class="content-box">
+    <h3>About</h3>
+    <p>This project uses a machine learning model to detect phishing websites. It analyzes multiple features of a given URL and predicts whether it is legitimate or phishing.</p>
+</div>
+{% endblock %}

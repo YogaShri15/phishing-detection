@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing URL Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .verdict {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .result-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8 text-center">
+                <h1 class="display-5 fw-bold text-primary"> Phishing URL Detector</h1>
+                <p class="lead text-muted">Enter a URL below to determine if it's legitimate or suspicious.</p>
+            </div>
+        </div>
+        <form method="post" class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <input type="text" name="url" class="form-control form-control-lg" placeholder="https://example.com" required>
+            </div>
+            <div class="col-md-2 text-center">
+                <button type="submit" class="btn btn-primary btn-lg">Analyze</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="result-box">
+                    {% if result.error %}
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Error:</strong> {{ result.error }}
+                        </div>
+                    {% else %}
+                        <h4 class="mb-3">🔎 Analysis Results</h4>
+                        <p><strong>Domain:</strong> {{ result.domain }}</p>
+                        <p><strong>SSL Enabled:</strong> {{ '✅ Yes' if result.has_ssl else '❌ No' }}</p>
+                        <p><strong>IP Address Used:</strong> {{ '✅ Yes' if result.is_ip else '❌ No' }}</p>
+                        <p class="verdict">
+                            <strong>Verdict:</strong>
+                            {% if 'Phishing' in result.verdict %}
+                                <span class="text-danger">{{ result.verdict }}</span>
+                            {% elif 'Unknown' in result.verdict %}
+                                <span class="text-warning">{{ result.verdict }}</span>
+                            {% else %}
+                                <span class="text-success">{{ result.verdict }}</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Confidence:</strong> {{ result.confidence }}</p>
+
+                        {% if result.vt %}
+                            <hr>
+                            <h5 class="mt-4">🛡️ VirusTotal Analysis</h5>
+                            {% if result.vt.error %}
+                                <div class="alert alert-warning">{{ result.vt.error }}</div>
+                            {% else %}
+                                <p><strong>Malicious:</strong> {{ result.vt.malicious }} / {{ result.vt.total_scans }}</p>
+                                <p><strong>Suspicious:</strong> {{ result.vt.suspicious }}</p>
+                                <p><strong>Scan Date:</strong> {{ result.vt.scan_date }}</p>
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

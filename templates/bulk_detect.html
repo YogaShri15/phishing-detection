@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-box">
+    <h3>Bulk URL Detection</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" class="form-control mb-3" name="file" accept=".csv" required>
+        <button class="btn btn-primary w-100" type="submit">Upload & Detect</button>
+    </form>
+    {% if results %}
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr><th>URL</th><th>Verdict</th><th>Confidence</th></tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td>{{ r.url }}</td>
+                    <td>{{ r.verdict }}</td>
+                    <td>{{ r.confidence }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

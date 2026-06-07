@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-box">
+    <h3>Detection History</h3>
+    {% if history %}
+        <a href="{{ url_for('export_history') }}" class="btn btn-secondary mb-3">Export as CSV</a>
+        <table class="table table-bordered">
+            <thead><tr><th>URL</th><th>Verdict</th><th>Confidence</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for h in history %}
+                <tr>
+                    <td>{{ h.url }}</td>
+                    <td>{{ h.verdict }}</td>
+                    <td>{{ h.confidence }}</td>
+                    <td>{{ h.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+</div>
+{% endblock %}

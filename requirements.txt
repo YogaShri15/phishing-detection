@@ -1,0 +1,12 @@
+flask
+joblib
+numpy
+pandas
+requests
+tldextract
+python-whois
+ipaddress
+dnspython
+python-dotenv
+virustotal-python
+diskcache

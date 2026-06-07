@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-box text-center">
+    <h1>Welcome to the Phishing URL Detection System</h1>
+    <p>Detect phishing websites instantly using our AI-powered detection engine.</p>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('detect') }}" class="btn btn-primary">Start Detecting</a>
+    {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-success">Login to Start</a>
+    {% endif %}
+</div>
+{% endblock %}

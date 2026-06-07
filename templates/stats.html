@@ -1,0 +1,24 @@
+    {% extends "base.html" %}
+    {% block content %}
+    <div class="content-box">
+        <h3>Detection Statistics</h3>
+        <canvas id="statsChart"></canvas>
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    const ctx = document.getElementById('statsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Phishing', 'Legitimate'],
+            datasets: [{
+                data: [{{ phishing_count }}, {{ legit_count }}],
+                backgroundColor: ['#dc3545', '#28a745']
+            }]
+        }
+    });
+    </script>
+    {% endblock %}
